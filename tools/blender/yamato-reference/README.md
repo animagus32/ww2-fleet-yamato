@@ -1,33 +1,35 @@
-# 大和号 · 双底模版
+# Battleship Yamato · Dual-source model
 
-Blender 工程（`yamato-reference.blend`） 与[展览用 GLB](../../../runtime/yamato-reference/yamato.glb) 均包含贴图。Blender 的两个集合按网格作者分组，三座主炮塔各有独立父对象。项目首页的「大和号 · 双底模版」打开本版，「大和号单舰展览」打开原来的 1945 年 4 月展项。
+**English** | [中文](README.zh-CN.md)
 
-![新版全舰](全舰预览.webp)
+Both the Blender project (`yamato-reference.blend`) and the [exhibit GLB](../../../runtime/yamato-reference/yamato.glb) carry the textures. The two collections in Blender are grouped by the mesh authors, and the three main turrets each have their own parent object. The "Battleship Yamato · Dual-source model" entry on the project home page opens this version; "Battleship Yamato single-ship exhibit" opens the original April 1945 exhibit.
 
-## 底模与改动
+![The whole ship of the new version](全舰预览.webp)
 
-| 来源 | 本版使用的部分 | 装配与材质 |
+## Source models and changes
+
+| Source | What this version uses | Assembly and materials |
 | --- | --- | --- |
-| tanklover，《Yamato》，作品说明另署 Forever17th。[作品页](https://sketchfab.com/3d-models/yamato-d6c3ff1f15344a31b1120f48fd2718c5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 舰壳、甲板、舰桥、烟囱、航空作业区、其余舾装和原作涂装 | 按舰壳首尾统一到 263 米。在保留原有 UV 的情况下拆出四副螺旋桨，以各自桨毂为转轴。为原文件中失去透明通道的网面补画孔隙。 |
-| GuillaumeCote，《Battleship Yamato》。[作品页](https://blendswap.com/blend/5770) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [随包许可](../../../参考模型/Battleship%20Yamato/BLENDSWAP_LICENSE.txt) | 三座主炮塔的塔壳、炮管、帆布套等外件，以及烟囱两侧的四座探照灯 | 移除舰体底模的对应部件，按座圈和灯座装配。塔壳重新展开并使用 tanklover 的炮塔涂装图集，炮管、帆布和灯具另配材质。 |
+| tanklover, "Yamato", with the work description credited to Forever17th. [Work page](https://sketchfab.com/3d-models/yamato-d6c3ff1f15344a31b1120f48fd2718c5) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | The hull, the decks, the bridge, the funnel, the aviation working area, the remaining fittings and the original paint scheme | The fore and aft ends of the hull are unified to 263 metres. The four propellers are split out while the original UVs are kept, each with its own hub as the pivot. Holes are painted back into the mesh surfaces that had lost their alpha channel in the original file. |
+| GuillaumeCote, "Battleship Yamato". [Work page](https://blendswap.com/blend/5770) · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) · [licence in the download package](../../../参考模型/Battleship%20Yamato/BLENDSWAP_LICENSE.txt) | The turret shells, the barrels, the canvas covers and the other outboard parts of the three main turrets, and the four searchlights on both sides of the funnel | The corresponding parts of the hull source model are removed and the parts are assembled on the turret rings and the lamp seats. The turret shells are re-unfolded and use tanklover's turret paint atlas; the barrels, the canvas and the lamps get their own materials. |
 
-在线展台和 Blender 使用同一套网格。Blender 中舰艏朝 −Y、Z 向上，GLB 中舰艏朝 +Z、Y 向上。点击三座主炮塔可观看演示，船底机位可观察四副螺旋桨。烟流起点依据新网格的烟囱口调整。
+The online exhibit stand and Blender use the same set of meshes. In Blender the bow faces −Y and up is +Z; in the GLB the bow faces +Z and up is +Y. Clicking the three main turrets plays a demonstration, and the hull-bottom camera shows the four propellers. The start of the smoke is adjusted to the funnel mouths of the new mesh.
 
-## 时期与外观
+## Period and appearance
 
-原作舰壳和甲板的材质名称带有 `Yamato_1944`。展项采用两份底模的综合外观，舰装月份待考。1945 年 4 月 7 日航拍用于对照整舰轮廓。炮塔顶附属设备、做旧色调和网孔间距仍有不确定性。[NH 62581 航拍档案](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-xz/yamato-n.htm) · [田宫最后出航状态模型](https://www.tamiya.com/english/products/78025/index.html)
+The material names of the original hull and decks carry `Yamato_1944`. The exhibit takes the combined appearance of the two source models; the month of the fittings is still under study. The 7 April 1945 aerial photograph is used to check the whole-ship outline. The ancillary equipment on the turret roofs, the tone of the wear and the mesh spacing remain uncertain. [NH 62581 aerial photograph archive](https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-xz/yamato-n.htm) · [Tamiya final-sortie model](https://www.tamiya.com/english/products/78025/index.html)
 
-[新旧版同机位对照](两版对照.jpg)取自两版实际展览，使用相同的视口、镜头、航行时刻和晨光。正侧看舰桥与后桅的剪影，俯视看前甲板的收窄与舰艉轮廓。炮塔近景可检查塔壳与座圈，舰桥近景可辨认烟囱两侧的探照灯，舰艉近景可看轨道与作业井。
+[The same-camera comparison of the old and the new version](两版对照.jpg) is taken from the two actual exhibits with the same viewport, lens, moment of the sailing and morning light. The broadside shows the silhouette of the bridge and the after mast; the top view shows the narrowing of the forward deck and the stern outline. The turret close-up checks the turret shell and the ring, the bridge close-up identifies the searchlights on both sides of the funnel, and the stern close-up shows the tracks and the working well.
 
-### 漆面与甲板
+### Paint and decks
 
-本版采用轻度服役的陈列外观。舷侧大块钢板保留冷灰色，锚区、接缝和舾装周围透出原贴图中的少量锈色。浅木甲板的板缝与常用通道略深，船底铁红漆带有轻微磨痕。灰漆的反光也略微收敛。新旧程度与漆色为展览取色。[与上一版新涂装的同机位对照](表面翻新对照.jpg)
+This version uses a lightly worn display appearance. The large steel plates of the side keep their cold grey, and a little rust from the original texture shows through around the anchor areas, the seams and the fittings. The seams of the pale wooden deck and the passages in common use are slightly darker, and the iron-red bottom paint carries light scuffing. The reflection of the grey paint is also slightly pulled back. The degree of wear and the paint colours are chosen for the exhibit. [Same-camera comparison with the new paint of the previous version](表面翻新对照.jpg)
 
-构建脚本从下载包读取原始贴图，以亮度细节保留铆接、板缝与木纹，再对木材、钢板和船底分别着色。钢制附件和塔壳沿用同组灰漆，并带有柔和的漆面反光。[表面分区图](surface-zones.png)的绿色通道覆盖木甲板，红色通道覆盖船底防污漆。结合原色筛选可保留甲板上的金属座圈、深色开口与亮色标识。
+The build script reads the original textures from the download package and keeps the rivet detail, the plate seams and the wood grain through the luminance, then shades the wood, the steel plate and the bottom separately. The steel fittings and the turret shells share the same group of grey paint with a soft surface reflection. In the [surface zoning map](surface-zones.png) the green channel covers the wooden decks and the red channel covers the bottom antifouling paint. Combined with the original colour filter, the metal rings on the deck, the dark openings and the bright markings are kept.
 
-## 重建与浏览
+## Rebuild and browse
 
-在仓库根目录运行，构建输入为 `参考模型/ijn-yamato-battleship/source/yamato.zip` 和 `参考模型/Battleship Yamato/`。脚本在临时目录还原旧版 BlendSwap 的相对库路径，再将部件转入新版工程。已用 Blender 5.3 重开工程，检查 47 张内嵌贴图和全部库依赖。
+Run from the repository root; the build inputs are `参考模型/ijn-yamato-battleship/source/yamato.zip` and `参考模型/Battleship Yamato/`. The script restores the relative library paths of the old BlendSwap file in a temporary directory and then moves the parts into the new project. The project has been reopened in Blender 5.3, and the 47 embedded textures and all library dependencies were checked.
 
 ```sh
 rtk /Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup -Y --python-exit-code 1 -P tools/blender/yamato-reference/build.py
@@ -35,4 +37,4 @@ rtk make yamato-reference-exhibit
 rtk make run
 ```
 
-本地服务入口为 `/yamato-reference.html`。可直接在浏览器中打开[在线展览](https://animagus32.github.io/ww2-fleet-yamato/)，模型、海面、声音和历史照片随页面打包。
+The local service entry is `/yamato-reference.html`. The [online exhibit](https://animagus32.github.io/ww2-fleet-yamato/) can be opened directly in the browser; the models, the sea, the sound and the historical photographs are packed with the page.

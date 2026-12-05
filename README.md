@@ -57,9 +57,17 @@ This runs the Python and Node.js tests and checks the working diff for whitespac
 
 The modelling notes record the archival basis, the reconstruction choices and the rebuild commands. The native Blender projects (`.blend`) are large and are not published with the repository; they can be rebuilt from the sources. Running the pages and exporting the offline exhibits uses the assets under `runtime/`.
 
+## Modelling notes
+
+| Document | English | 中文 |
+| --- | --- | --- |
+| Yamato · modelling notes | [English](tools/blender/yamato/README.md) | [中文](tools/blender/yamato/README.zh-CN.md) |
+| Yamato · frame-by-frame comparison with the Tamiya 78025 kit | [English](tools/blender/yamato/田宫78025逐图比对.md) | [中文](tools/blender/yamato/田宫78025逐图比对.zh-CN.md) |
+| Yamato · dual-source model notes | [English](tools/blender/yamato-reference/README.md) | [中文](tools/blender/yamato-reference/README.zh-CN.md) |
+
 ## Kernel snapshot
 
-This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): 1dfe90a53e50abfacf8feedac3eb2ece505462c5. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
+This repository carries a snapshot of [ww2-fleet-core](https://github.com/animagus32/ww2-fleet-core): 02bac758f1675c0d62cd7b0ba7029ab3e7454a1a. The kernel files sit at **the same relative paths**, so module references and asset manifests need no rewriting.
 
 - Snapshot manifest: [vendor/core-manifest.json](vendor/core-manifest.json) (per-file sha256)
 - Shared sea textures: `runtime/fleet/`; the third-party runtime and its licences: `runtime/vendor/`
