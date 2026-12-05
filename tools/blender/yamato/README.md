@@ -6,7 +6,7 @@ The single-ship exhibit takes the complete appearance of the last sortie. The mo
 
 ![The whole ship on the web page](全舰预览.webp)
 
-The eleven images on the English product page of the Tamiya 78025 and the model changes they correspond to are listed in the [image-by-image comparison record](田宫78025逐图比对.md) · [comparison record in Chinese](田宫78025逐图比对.zh-CN.md). The two plates [whole ship and waterline](田宫比对-全舰.jpg) and [bridge, stern and turrets](田宫比对-近景.jpg) compare the web model before and after the revision from the same camera positions.
+The eleven images on the English product page of the Tamiya 78025 and the model changes they correspond to are listed in the [image-by-image comparison record](田宫78025逐图比对.md) · [comparison record in Chinese](田宫78025逐图比对.zh-CN.md). The two plates [whole ship and waterline](田宫比对-全舰.jpg) and [bridge, stern and turrets](田宫比对-近景.jpg) compare the first grey model with the delivery model from the same camera positions.
 
 ## Archival basis and reconstruction
 
@@ -72,5 +72,24 @@ GuillaumeCote's BlendSwap project is used to observe the cantilevered platforms,
 [The grey-model and finished-kit comparison board](灰模与成品.jpg) is made up of actual WebGL exhibit page screenshots; the left column is the first grey model and the right column the delivery GLB. Both columns use the same camera, the daylight, the still sea and the framing. The first row shows the height difference of the forward turrets, the second the platforms on both sides and the stern tracks, the third checks the centreline and the hawseholes from dead ahead, the fourth the bridge platform and the radar, and the fifth the catapult feet, the jibs and the working well.
 
 The rebuilt grey model can be produced by adding `-- --gray /tmp/yamato-gray.glb` at the end of the Blender command. For the review, let the browser substitute that file for the GLB requests of this exhibit and use the same viewport as the original exhibit page. The added dead-ahead acceptance camera takes (0,18,81) as its target in the web coordinates, with a lens offset of (0,7,107). The hull-bottom camera hides the sea automatically, so the four-shaft propulsion and the tandem rudder can be checked separately.
+
+### Reproducing the two Tamiya plates
+
+Both plates are shot from the exhibit page itself. `tools/blender/yamato/capture_views.mjs` drives a headless Chrome over the DevTools protocol: it freezes the sailing at the zero point of the clock, swaps `runtime/yamato/yamato.glb` for the grey model through request interception, and captures the canvas alone.
+
+```sh
+rtk make run
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/blender/yamato/build.py -- --gray /tmp/yamato-gray.glb
+node tools/blender/yamato/capture_views.mjs --views bottom,side,full,waterline --out /tmp/yamato-gray --model /tmp/yamato-gray.glb
+node tools/blender/yamato/capture_views.mjs --views bottom,side,full,waterline --out /tmp/yamato-new
+rtk python3 skills/ww2-naval-modeling/scripts/compare_views.py 田宫比对-全舰.jpg --cell-width 756 \
+  --before-label '首版灰模' --after-label '交付模型' \
+  --pair '商品主图 · 舰底机位' /tmp/yamato-gray/bottom.png /tmp/yamato-new/bottom.png \
+  --pair '细节 1 · 正侧机位' /tmp/yamato-gray/side.png /tmp/yamato-new/side.png \
+  --pair '细节 2 · 全舰机位' /tmp/yamato-gray/full.png /tmp/yamato-new/full.png \
+  --pair '细节 3 · 水线机位' /tmp/yamato-gray/waterline.png /tmp/yamato-new/waterline.png
+```
+
+The rows follow the Tamiya images in the order of the [image-by-image comparison record](田宫78025逐图比对.md): the product main image and details 1 to 3 in the first plate, details 4 to 8 in the second. The whole-hull row hides the water surface the way the hull-bottom camera does; the row of detail 3 keeps the waves. The plate builder ships with the modelling skill of the kernel repository, [compare_views.py](https://github.com/animagus32/ww2-fleet-core/blob/main/skills/ww2-naval-modeling/scripts/compare_views.py), and needs Pillow.
 
 The first delivery inspection covers reopening the project in Blender with the built-in textures, entering the hall from the home page, the eight camera positions and the reset, the two-finger zoom and pan on a narrow screen, and opening a single page from a local file and browsing the models and the archival material offline.

@@ -6,7 +6,7 @@
 
 ![网页中的全舰](全舰预览.webp)
 
-田宫 78025 英文商品页的 11 张图及其对应的模型修改见[逐图比对记录](田宫78025逐图比对.md)。[全舰与水线](田宫比对-全舰.jpg)和[舰桥、舰艉与炮塔](田宫比对-近景.jpg)两张图板使用相同机位对照修订前后的网页模型。
+田宫 78025 英文商品页的 11 张图及其对应的模型修改见[逐图比对记录](田宫78025逐图比对.md)。[全舰与水线](田宫比对-全舰.jpg)和[舰桥、舰艉与炮塔](田宫比对-近景.jpg)两张图板使用相同机位对照首版灰模与交付模型。
 
 ## 史料与复原
 
@@ -72,6 +72,25 @@ rtk make run
 [灰模与成品对照板](灰模与成品.jpg) 由实际 WebGL 展页截图组成，左列为首轮灰模，右列为交付 GLB。两列沿用相同机位、日间光照、静止海面与画幅。第一行看前塔高差，第二行看两舷平台与舰艉轨道，第三行从正艏查中心线与锚孔，第四行看舰桥平台与雷达，第五行看弹射架支脚、吊臂与作业井。
 
 重建灰模可在 Blender 命令末尾加 `-- --gray /tmp/yamato-gray.glb`。复查时让浏览器把本展的 GLB 请求替换为该文件，与原展页使用同一视窗。附加的正艏验收机位在网页坐标以 (0,18,81) 为观察目标，镜头偏移为 (0,7,107)。船底机位自动隐藏海面，可另查四轴推进和串列舵。
+
+### 重建两张田宫对照板
+
+两张对照板都取自展页本身。`tools/blender/yamato/capture_views.mjs` 通过 DevTools 协议驱动无头 Chrome：把航行钉在时钟零点，用请求拦截把 `runtime/yamato/yamato.glb` 换成灰模，只截画布区域。
+
+```sh
+rtk make run
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P tools/blender/yamato/build.py -- --gray /tmp/yamato-gray.glb
+node tools/blender/yamato/capture_views.mjs --views bottom,side,full,waterline --out /tmp/yamato-gray --model /tmp/yamato-gray.glb
+node tools/blender/yamato/capture_views.mjs --views bottom,side,full,waterline --out /tmp/yamato-new
+rtk python3 skills/ww2-naval-modeling/scripts/compare_views.py 田宫比对-全舰.jpg --cell-width 756 \
+  --before-label '首版灰模' --after-label '交付模型' \
+  --pair '商品主图 · 舰底机位' /tmp/yamato-gray/bottom.png /tmp/yamato-new/bottom.png \
+  --pair '细节 1 · 正侧机位' /tmp/yamato-gray/side.png /tmp/yamato-new/side.png \
+  --pair '细节 2 · 全舰机位' /tmp/yamato-gray/full.png /tmp/yamato-new/full.png \
+  --pair '细节 3 · 水线机位' /tmp/yamato-gray/waterline.png /tmp/yamato-new/waterline.png
+```
+
+各行按[逐图比对记录](田宫78025逐图比对.zh-CN.md)给出的田宫图序排列：第一块板为商品主图与细节 1 至 3，第二块板为细节 4 至 8。全船体那一行按船底机位的做法隐藏水面，细节 3 那一行保留海浪。对照板工具随内核仓库的建模技能提供，见 [compare_views.py](https://github.com/animagus32/ww2-fleet-core/blob/main/skills/ww2-naval-modeling/scripts/compare_views.py)，需要 Pillow。
 
 初版交付检查涵盖 Blender 重开工程与内置贴图、首页进入展厅、八个机位与复位、窄屏双指缩放平移，以及通过本地文件打开单页并断网浏览模型及史料。
 
