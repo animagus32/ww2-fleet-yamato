@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>大和号 · 单舰展览</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="lib/yamato.css">
+    <link rel="stylesheet" href="lib/i18n/language.css">
+    <script type="module" src="lib/i18n/page.mjs"></script>
+</head>
+<body>
+    <header>
+        <a data-online href="https://animagus32.github.io/ww2-fleet-core/">← 舰队首页</a>
+        <a href="https://animagus32.github.io/ww2-fleet-midway/">中途岛舰队</a>
+        <button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button>
+        <a href="#archive">史料与复原 ↓</a>
+    </header>
+    <main>
+        <div class="heading">
+            <div><span class="period">1945 年 4 月 · 最终型</span><h1>大和号 <small lang="en">Yamato</small></h1></div>
+            <dl><div><dt>全长</dt><dd>263 <small>m</small></dd></div><div><dt>最大舰宽</dt><dd>38.9 <small>m</small></dd></div></dl>
+        </div>
+        <section aria-label="三维展台">
+            <div class="stage">
+                <canvas id="viewer" aria-label="大和号三维外观，使用下方机位或拖动浏览"></canvas>
+                <p id="demo-cue" role="status" hidden></p>
+                <p role="status" id="status">正在加载舰体与海面…</p>
+            </div>
+            <div class="views" role="group" aria-label="观察机位">
+                <button data-view="full" aria-pressed="true">全舰</button><button data-view="side">正侧</button>
+                <button data-view="top">俯视</button><button data-view="bow">前甲板</button><button data-view="turrets">炮塔侧姿</button><button data-view="bridge">舰桥</button>
+                <button data-view="watch">甲板值更</button><button data-view="stern">舰艉</button><button data-view="bottom">船底</button>
+                <button data-view="waterline">舰艏破浪</button><button data-view="flag">桅顶军舰旗</button>
+                <button data-view="compare">双舰对照</button>
+                <button id="reset" title="返回全舰初始机位">↺ 复位</button>
+            </div>
+            <div class="actions" aria-label="展览声音与演示" role="group">
+                <button id="voyage" disabled>暂停航行</button>
+                <button id="enable-audio">开启展览声音</button>
+                <button id="music" aria-pressed="true" hidden>关闭配乐</button>
+                <button id="ambience" aria-pressed="true" hidden>关闭环境声</button>
+                <button id="salute" disabled>主炮演示</button>
+                <span>点选舰上的火炮可看对应炮位开火</span>
+            </div>
+            <div class="caption"><p id="note" aria-live="polite">从舰艏沿中心线向后看，两座前主炮塔逐级抬高，塔式舰桥立在第二座炮塔后方。</p><span>拖动环绕 · 滚轮缩放 · 右键平移<br>触屏双指可缩放、平移</span></div>
+        </section>
+        <details id="archive">
+            <summary>史料与复原</summary>
+            <div class="archive">
+                <figure><img src="runtime/yamato/NH62581.webp" alt="1945 年 4 月 7 日美军空中拍摄的大和号，船尾拖着弧形航迹"><figcaption>1945 年 4 月 7 日 · NH 62581 · 美国海军历史与遗产司令部</figcaption></figure>
+                <div><h2>最后一次出航</h2><p>本展取 1945 年 4 月出航时的完整外观。航拍照片可辨舰体外形与上层建筑轮廓。舰桥层次、舰艉作业区和两舷防空平台另参考同期形态的比例模型。</p><p>木甲板色调、索具走向和部分小型舾装位置为推定。值更人员的站位和动作是为了展示甲板作业而安排的。舰艉以空置弹射架展示作业甲板。吊架、作业井扶梯和轨道旁的分格铺面参考最终型比例模型，铺面色调与吊索位置为推定。双舰并航用于跨时期的模型对照。</p>
+                <p class="sources"><a href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-xz/yamato-n.htm">实舰航拍档案 ↗</a>　<a href="https://www.tamiya.com/english/products/78025/index.html">田宫 78025 成品与细节图 ↗</a>　<a href="https://commons.wikimedia.org/wiki/File:Yamato_model_stern.JPG">吴市馆藏模型舰艉 ↗</a>　<a href="https://high-geared.com/ijn-battleship-yamato-1945-700pitload-finished/">1∶700 最终型舰艉近照 ↗</a></p></div>
+            </div>
+        </details>
+    </main>
+    <audio id="score-loop" preload="none" src="runtime/fleet/exhibit/soundscape-music.m4a"></audio>
+    <audio id="sea-loop" preload="none" src="runtime/fleet/exhibit/soundscape-sea.m4a"></audio>
+    <script type="module" src="lib/yamato.mjs"></script>
+</body>
+</html>
