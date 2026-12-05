@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>大和号 · 双底模版</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="lib/yamato.css">
+    <link rel="stylesheet" href="lib/i18n/language.css">
+    <script type="module" src="lib/i18n/page.mjs"></script>
+</head>
+<body>
+    <header>
+        <a data-online href="https://animagus32.github.io/ww2-fleet-core/">← 舰队首页</a>
+        <a href="yamato.html">大和号原版</a>
+        <button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button>
+        <a href="#archive">底模来源与复原 ↓</a>
+    </header>
+    <main>
+        <div class="heading">
+            <div><span class="period">日本海军 · 双底模合建</span><h1>大和号 <small>双底模版</small></h1></div>
+            <dl><div><dt>全长</dt><dd>263 <small>m</small></dd></div><div><dt>底模</dt><dd>2 <small>份</small></dd></div></dl>
+        </div>
+        <section aria-label="三维展台">
+            <div class="stage">
+                <canvas id="viewer" data-model="runtime/yamato-reference/yamato.glb" aria-label="大和号三维外观，使用下方机位或拖动浏览"></canvas>
+                <p id="demo-cue" role="status" hidden></p>
+                <p role="status" id="status">正在加载舰体与海面…</p>
+            </div>
+            <div class="views" role="group" aria-label="观察机位">
+                <button data-view="full" aria-pressed="true">全舰</button><button data-view="side">正侧</button>
+                <button data-view="top">俯视</button><button data-view="bow">前甲板</button><button data-view="turrets" data-note="两座前主炮塔转向同一舷。沿塔壳斜面向前，可见三根炮管从各自的帆布套伸出。">炮塔侧姿</button><button data-view="bridge" data-note="从舰桥向后看，烟囱两侧的平台各有两座探照灯。四座灯架来自 BlendSwap 模型。">舰桥</button>
+                <button data-view="stern" data-note="从舰艉向前看，可以沿着甲板上的轨道辨认航空作业区、吊架与两舷弹射架。">舰艉</button><button data-view="bottom">船底</button>
+                <button data-view="waterline">舰艏破浪</button>
+                <button data-view="compare" data-note="大和号双底模版与榛名号按同一比例并航。可对照两舰的舰长、舰桥轮廓和尾流。">双舰对照</button>
+                <button id="reset" title="返回全舰初始机位">↺ 复位</button>
+            </div>
+            <div class="actions" aria-label="展览声音与演示" role="group">
+                <button id="voyage" disabled>暂停航行</button>
+                <button id="enable-audio">开启展览声音</button>
+                <button id="music" aria-pressed="true" hidden>关闭配乐</button>
+                <button id="ambience" aria-pressed="true" hidden>关闭环境声</button>
+                <button id="salute" disabled>主炮演示</button>
+                <span>点选三座主炮塔可观看演示</span>
+            </div>
+            <div class="caption"><p id="note" aria-live="polite">从舰艏沿中心线向后看，两座前主炮塔逐级抬高，塔式舰桥立在第二座炮塔后方。</p><span>拖动环绕 · 滚轮缩放 · 右键平移<br>触屏双指可缩放、平移</span></div>
+        </section>
+        <details id="archive">
+            <summary>底模来源与复原</summary>
+            <div class="archive">
+                <figure><img src="runtime/yamato/NH62581.webp" alt="1945 年 4 月 7 日美军空中拍摄的大和号，船尾拖着弧形航迹"><figcaption>1945 年 4 月 7 日 · NH 62581 · 美国海军历史与遗产司令部</figcaption></figure>
+                <div><h2>两份底模如何合建</h2>
+                    <p>舰体、舰桥、烟囱和航空甲板取自 tanklover 的《Yamato》，沿用其甲板与舰壳贴图。三座主炮塔和烟囱两侧的四座探照灯取自 GuillaumeCote 的《Battleship Yamato》，按底座位置重新装配。舰体统一到 263 米，四副螺旋桨各自绕轴旋转。</p>
+                    <p>舰体原材质标有 Yamato_1944。左侧照片记录 1945 年 4 月 7 日的实舰，用于对照整舰轮廓。本版采用轻度服役外观，舷侧灰漆带有淡淡的锈水痕，浅木色甲板的板缝略深，水线下的铁红漆留有少量磨痕。漆色为展览取色，具体改装月份待考。</p>
+                    <p class="sources"><a href="https://sketchfab.com/3d-models/yamato-d6c3ff1f15344a31b1120f48fd2718c5">Yamato · tanklover（另署 Forever17th）</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><br>
+                    <a href="https://blendswap.com/blend/5770">Battleship Yamato · GuillaumeCote</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a><br>
+                    <a href="https://www.ibiblio.org/hyperwar/OnlineLibrary/photos/sh-fornv/japan/japsh-xz/yamato-n.htm">实舰航拍档案 ↗</a></p></div>
+            </div>
+        </details>
+    </main>
+    <audio id="score-loop" preload="none" src="runtime/fleet/exhibit/soundscape-music.m4a"></audio>
+    <audio id="sea-loop" preload="none" src="runtime/fleet/exhibit/soundscape-sea.m4a"></audio>
+    <script type="module" src="lib/yamato.mjs"></script>
+</body>
+</html>
