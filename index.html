@@ -3,40 +3,85 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title data-en="二战舰队 · 大和号">二战舰队 · 大和号</title>
-    <link rel="icon" href="data:,">
-    <link rel="stylesheet" href="lib/i18n/language.css">
-    <style>
-        main{max-width:52rem;margin:auto;padding:clamp(24px,6vw,64px) 20px;color:#23302e;background:#f7f5ee}
-        nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:14px;margin-top:24px}
-        nav a{display:block;padding:18px;color:inherit;text-decoration:none;border:1px solid #acb3a9;background:#faf8f1}
-        nav a:hover,nav a:focus-visible{background:#e4e4d7}
-        nav strong,nav span{display:block}
-        nav span{font-size:.9rem;margin-top:.35rem;color:#435755}
-        p.lead{margin:18px 0 0;line-height:1.7;color:#3c4c4a}
-        p.back{margin-top:34px;font-size:.9rem}
-        p.back a{color:#2c4a46}
-        h2{margin:38px 0 0;font-size:1.1rem}
-        ul.repos{margin:12px 0 0;padding-left:1.1rem;line-height:1.9}
-        ul.repos a{color:#2c4a46}
-    </style>
+    <title data-en="WWII Fleets · Yamato">二战舰队 · 大和号</title>
+    <meta name="description" content="环绕查看 1945 年 4 月的大和号，从舰艏水线移到塔式舰桥，再与榛名号并航对照。">
+    <meta name="theme-color" content="#111516">
+    <link rel="icon" href="runtime/home/mark.svg">
+    <link rel="stylesheet" href="lib/home.css">
     <script defer src="lib/i18n/bind.js" data-language-page></script>
+    <script defer src="lib/home.js"></script>
 </head>
-<body>
+<body class="sea">
+    <header class="mast">
+        <div class="frame">
+            <a class="brand" href="https://animagus32.github.io/ww2-fleet-core/">
+                <img alt="" width="59" height="36" src="runtime/home/mark.svg">
+                <span data-en="WWII Fleets">二战舰队</span>
+            </a>
+            <nav id="navigation" aria-label="主要导航" data-en-aria-label="Main navigation">
+                <a href="https://animagus32.github.io/ww2-fleet-core/" data-en="Overview">舰队总览</a>
+                <a href="https://animagus32.github.io/ww2-fleet-midway/" data-en="Midway">中途岛</a>
+                <a href="https://animagus32.github.io/ww2-fleet-denmark/" data-en="Denmark Strait">丹麦海峡</a>
+                <a href="index.html" aria-current="page" data-en="Yamato">大和号</a>
+                <a class="other-site" href="https://animagus32.github.io/ww2-tank-battle/" data-en="Tank Battle">坦克大战</a>
+            </nav>
+            <div class="tools">
+                <a class="switch-site" href="https://animagus32.github.io/ww2-tank-battle/">
+                    <span data-en="Tank Battle">坦克大战</span>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+                </a>
+                <button class="language" type="button" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button>
+                <button class="toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="导航菜单" data-en-aria-label="Navigation menu" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6h20M2 12h20M2 18h20"/></svg>
+                </button>
+            </div>
+        </div>
+    </header>
     <main>
-        <div class="home-heading"><h1 data-en="WWII Fleets · Yamato">二战舰队 · 大和号</h1><button type="button" class="language-switch" data-language-switch lang="en" aria-label="Switch to English" hidden>English</button></div>
-        <p class="lead" data-en="Yamato as she was in April 1945: close views of the bridge, forward deck, stern and waterline, a side-by-side comparison with Haruna at the same scale, and a version merged from two source models.">1945 年 4 月最终型的大和号：舰桥、前甲板、舰艉与水线近景，与榛名号同尺度并航对照，以及两份来源模型合建的版本。</p>
-        <nav aria-label="页面" data-en-aria-label="Pages">
-            <a href="yamato.html"><strong data-en="Battleship Yamato">大和号单舰展览</strong><span data-en="April 1945 configuration · Full ship and deck details">1945 年 4 月最终型 · 全舰与甲板近景</span></a>
-            <a href="yamato-reference.html"><strong data-en="Yamato · Dual-source model">大和号 · 双底模版</strong><span data-en="Two source models · Bridge, main turrets and aircraft deck">两份模型合建 · 舰桥、主炮塔与航空甲板</span></a>
-        </nav>
-        <h2 data-en="Modelling notes">建模说明</h2>
-        <ul class="repos">
-            <li><a href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/README.md">Yamato · modelling notes</a> · <a href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/README.zh-CN.md">中文</a></li>
-<li><a href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/田宫78025逐图比对.md">Yamato · frame-by-frame comparison with the Tamiya 78025 kit</a> · <a href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/田宫78025逐图比对.zh-CN.md">中文</a></li>
-<li><a href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato-reference/README.md">Yamato · dual-source model notes</a> · <a href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato-reference/README.zh-CN.md">中文</a></li>
-        </ul>
-        <p class="back"><a href="https://animagus32.github.io/ww2-fleet-core/" data-en="← All WWII Fleets scenes">← 二战舰队全部场景</a></p>
+        <section class="feature" aria-labelledby="headline">
+            <div class="art"><img src="runtime/home/yamato.webp" alt="" fetchpriority="high"></div>
+            <div class="frame">
+                <h1 id="headline" data-en="Yamato">大和号</h1>
+                <p data-en="Explore Yamato in April 1945, from the bow wave to the bridge. Sail alongside Haruna for a sense of scale.">环绕查看 1945 年 4 月的大和号，从舰艏水线移到塔式舰桥，再与榛名号并航对照。</p>
+                <div class="actions">
+                    <a class="primary" href="yamato.html">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3 21 12 6 21Z"/></svg>
+                        <span data-en="Explore in 3D">进入展览</span>
+                    </a>
+                    <a class="secondary" href="yamato-reference.html"><span data-en="Dual-source model">双底模版</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                </div>
+            </div>
+        </section>
+        <section class="collection frame" aria-labelledby="more">
+            <div class="section-head">
+                <h2 id="more" data-en="More scenes">更多场景</h2>
+                <a class="download" href="https://github.com/animagus32/ww2-fleet-yamato/releases/latest"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg><span data-en="Downloads">离线下载</span></a>
+            </div>
+            <div class="destinations">
+                <a class="scene" href="https://animagus32.github.io/ww2-fleet-midway/"><img src="runtime/home/sea/akagi.webp" alt=""><div><h3 data-en="Midway">中途岛</h3><p data-en="Carrier duel and flight deck exhibit">航母对决与飞行甲板展览</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                <a class="scene" href="https://animagus32.github.io/ww2-fleet-denmark/"><img src="runtime/home/sea/hood.webp" alt=""><div><h3 data-en="Denmark Strait">丹麦海峡</h3><p data-en="Battle replay and ship exhibit">交战回放与参战舰艇展览</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+                <a class="scene" href="https://animagus32.github.io/ww2-tank-battle/"><img src="runtime/home/sea/orchard.webp" alt=""><div><h3 data-en="Tank Battle">坦克大战</h3><p data-en="Orchard Defense and Suzhou Creek">果园防线与苏州河争夺战</p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+            </div>
+        </section>
     </main>
+    <footer>
+        <div class="frame">
+            <div class="foot-links">
+                <a href="https://animagus32.github.io/ww2-tank-battle/" data-en="Tank Battle">坦克大战</a>
+                <a class="source" href="https://github.com/animagus32/ww2-fleet-yamato">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6 1 12l6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>
+                    GitHub
+                </a>
+            </div>
+            <details>
+                <summary data-en="Models and sources">建模与资料</summary>
+                <ul>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/README.zh-CN.md">大和号 · 单舰建模说明</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/README.md">Yamato · modelling notes</a></li>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/田宫78025逐图比对.zh-CN.md">大和号 · 田宫 78025 逐图比对</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato/田宫78025逐图比对.md">Yamato · frame-by-frame comparison with the Tamiya 78025 kit</a></li>
+                    <li><a lang="zh-CN" href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato-reference/README.zh-CN.md">大和号 · 双底模版说明</a><a lang="en" href="https://github.com/animagus32/ww2-fleet-yamato/blob/main/tools/blender/yamato-reference/README.md">Yamato · dual-source model notes</a></li>
+                </ul>
+            </details>
+        </div>
+    </footer>
 </body>
 </html>
